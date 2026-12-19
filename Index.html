@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MorseKeyer V1.144 使い方説明書</title>
+<style>
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.75;color:#222;max-width:880px;margin:0 auto;padding:20px 16px 60px;background:#fff}
+h1{color:#000080;border-bottom:4px solid #000080;padding-bottom:8px;font-size:30px}
+h2{color:#000080;border-left:8px solid #000080;padding-left:10px;margin-top:38px;font-size:23px}
+h3{margin-top:22px;font-size:18px}
+nav{background:#eef2ff;border:1px solid #b9c6ff;padding:14px 18px;border-radius:10px}
+nav a{color:#000080;text-decoration:none;margin-right:14px;white-space:nowrap}
+table.list{border-collapse:collapse;width:100%;margin:12px 0}
+table.list th,table.list td{border:1px solid #999;padding:7px 9px;text-align:left}
+table.list th{background:#e8e8f0}
+code{font-family:Consolas,monospace;background:#f0f0f0;padding:1px 5px;border-radius:4px}
+.note{background:#fff8e0;border:1px solid #d0b000;padding:12px 16px;border-radius:8px}
+table.screen{width:280px;max-width:92vw;border:3px solid #333;border-collapse:collapse;background:#000;margin:14px 0 6px}
+table.screen td{border:1px solid #666;padding:8px 4px;text-align:center;color:#fff;font-family:Consolas,monospace;font-size:14px}
+td.navy{background:#000080}td.grey{background:#808080}td.red{background:#c00000;text-align:left}
+td.green{background:#008000}td.blue{background:#0000c0}td.yellow{background:#c0c000;color:#000}
+td.white{background:#fff;color:#000;text-align:left}td.dark{background:#333}td.orange{background:#e07000;color:#000}
+td.black{background:#000}td.small{font-size:11px}
+.caption{font-size:13px;color:#555;margin:0 0 14px}
+footer{margin-top:50px;border-top:1px solid #ccc;padding-top:12px;color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<h1>MorseKeyer V1.144 使い方説明書</h1>
+<p>ESP32-2432S028R CYD用モールスキーヤーです。メモリーはM1・M2・M3の3つです。図は実機写真ではなく画面図です。</p>
+<nav>
+<a href="#start">はじめに</a><a href="#main">メイン画面</a><a href="#edit">編集</a><a href="#symbol">特殊記号</a><a href="#set1">SET 1/7</a><a href="#list">LIST・DETAIL</a><a href="#set2">SET 2/7</a><a href="#set3">SET 3/7</a><a href="#set4">SET 4/7</a><a href="#set5">SET 5/7</a><a href="#set6">SET 6/7</a><a href="#set7">SET 7/7</a><a href="#sd">SDカード</a><a href="#trouble">困った時</a>
+</nav>
+
+<h2 id="start">1. はじめに・接続</h2>
+<ul>
+<li>電源ONでブートローダーが出ます。MorseKeyerを選んで起動してください。</li>
+<li>電源OFF→ONで、再びブートローダーに戻ります。</li>
+<li>パドル配線は TIP=短点、RING=長点、SLEEVE=GND です。</li>
+<li>ストレートキーは TIP+SLEEVE です。</li>
+<li>キー出力は無線機のKEY端子へつなぎます。送信前に無線機のモード・周波数・出力を確認してください。</li>
+</ul>
+<h3>起動オープニング</h3>
+<ul>
+<li>STARTUP ONの時だけ「DE コールサイン」が1文字ずつ音付きで表示されます。</li>
+<li>この音はスピーカーだけです。無線機へはキー出力されません。</li>
+<li>その後「MORSE KEYER V1.144」が2.5秒表示されます。</li>
+<li>コールサイン初期値はJS6UWQで、SET 3/7で変更できます。</li>
+</ul>
+
+<h2 id="main">2. メイン画面</h2>
+<table class="screen">
+<tr><td class="navy">V1.144</td><td class="grey">SET</td><td class="grey">HLP</td></tr>
+<tr><td class="red" colspan="2">CQ_DE_&lt;CALL&gt;_&lt;JCCG&gt;_&lt;POTA&gt;_K</td><td class="green">M1<br>PLAY</td></tr>
+<tr><td class="red" colspan="2">UR_RST_599_5NN_BK</td><td class="green">M2<br>PLAY</td></tr>
+<tr><td class="red" colspan="2">73_TU_E_E</td><td class="green">M3<br>PLAY</td></tr>
+<tr><td class="grey">LOW 12</td><td class="blue">MID 20</td><td class="grey">HIGH 28</td></tr>
+<tr><td class="black small" colspan="3">HOLD LEFT=EDIT&nbsp; PLAY=SEND&nbsp; PLAY HOLD=RPT</td></tr>
+</table>
+<p class="caption">画面図：メイン画面。空白は _ で表示されます。</p>
+<ul>
+<li><b>PLAY</b>を押すと1回送信します。送信中はSTOP表示になり、画面タッチかパドルで止まります。</li>
+<li><b>PLAY長押し1秒</b>でリピート送信です。長押し中、約0.8秒でビープが鳴ります。</li>
+<li>リピート中はオレンジ色のRE STOP、待ち時間は秒数のカウントダウン表示です。タッチかパドルで止まります。</li>
+<li><b>LOW / MID / HIGH</b>で速度を選びます。速度の値はSET 2/7で変えます。</li>
+<li>本文欄は<b>1秒長押しで編集</b>です。短押しでは送信しません。</li>
+</ul>
+
+<h2 id="edit">3. 編集</h2>
+<ul>
+<li><b>INS</b>は挿入、<b>OVR</b>は上書きです。文字の末尾ではどちらも追加になります。</li>
+<li>カーソル位置は黒地に白文字です。空白は _ で表示されます。</li>
+<li><b>OK</b>で保存、<b>CAN</b>は保存せずに戻ります。</li>
+<li><b>A_CLR</b>は全消去ですが、OKするまでは保存されません。間違えたらCANで戻れます。</li>
+<li><b>DEL</b>はカーソル位置の文字を消します。末尾では直前の文字を消します。</li>
+<li>TITLEは最大10文字です。M本文は52文字以内がおすすめです。</li>
+</ul>
+<h3>picker入力</h3>
+<table class="screen">
+<tr><td class="navy">EDIT M1</td><td class="navy">INS</td><td class="yellow">CAN</td></tr>
+<tr><td class="white" colspan="3">CQ_DE_&lt;CALL&gt;_K<br><br></td></tr>
+<tr><td class="black"></td><td class="grey">▲</td><td class="black"></td></tr>
+<tr><td class="grey">&lt;</td><td class="white" style="text-align:center;font-size:28px">A</td><td class="grey">&gt;</td></tr>
+<tr><td class="black"></td><td class="grey">▼</td><td class="black"></td></tr>
+<tr><td class="green">INS</td><td class="grey" colspan="2">DEL</td></tr>
+<tr><td class="green">ADD</td><td class="blue">OK</td><td class="red" style="text-align:center">A_CLR</td></tr>
+</table>
+<p class="caption">画面図：picker編集画面。中央の大きな文字が選択中の文字です。</p>
+<ul>
+<li>上下ボタンで文字を選びます。順序は _ / ? = &lt; &gt; ( ) 0-9 A-Z @ の45種です。_ は空白です。</li>
+<li>左右ボタンでカーソルを動かします。右端でさらに右を押すと空白が追加されます。</li>
+<li><b>ADD</b>で選択中の文字を入れます。</li>
+</ul>
+<h3>QWERTY入力</h3>
+<table class="screen">
+<tr><td class="navy">EDIT M1</td><td class="navy">INS</td><td class="yellow">CAN</td></tr>
+<tr><td class="white" colspan="3">CQ_DE_&lt;CALL&gt;_K<br><br></td></tr>
+<tr><td class="dark" colspan="3">1 2 3 4 5 6 7 8 9 0</td></tr>
+<tr><td class="dark" colspan="3">Q W E R T Y U I O P</td></tr>
+<tr><td class="dark" colspan="3">A S D F G H J K L /</td></tr>
+<tr><td class="dark" colspan="3">Z X C V B N M ? = @ □</td></tr>
+<tr><td class="dark">&lt; &gt; ( )</td><td class="grey">SPACE</td><td class="orange">◀ ▶</td></tr>
+<tr><td class="grey">DEL</td><td class="blue">OK</td><td class="red" style="text-align:center">A_CLR</td></tr>
+</table>
+<p class="caption">画面図：QWERTY編集画面。オレンジの矢印でカーソルを動かします。タッチペン操作がおすすめです。</p>
+<ul>
+<li>キーを直接押して入力します。文字欄をタップするとカーソルがその位置へ動きます。</li>
+<li>SPACE、&lt; &gt; ( ) も入力できます。</li>
+<li>上のINS/OVRをタップすると挿入と上書きが切り替わります。</li>
+<li>入力方式の切替はSET 6/7のINPUTです。</li>
+</ul>
+
+<h2 id="symbol">4. 特殊記号</h2>
+<table class="list">
+<tr><th>書き方</th><th>意味</th></tr>
+<tr><td><code>&lt;CALL&gt;</code></td><td>設定したコールサインに置き換わります</td></tr>
+<tr><td><code>&lt;JCCG&gt;</code> / <code>&lt;JCC&gt;</code></td><td>保存されたJCC値に置き換わります</td></tr>
+<tr><td><code>&lt;POTA&gt;</code></td><td>保存されたPOTA値に置き換わります</td></tr>
+<tr><td><code>&lt;VA&gt;</code> <code>&lt;BT&gt;</code> など</td><td>&lt; &gt; の中は文字の間隔なしで送るプロサインです</td></tr>
+<tr><td><code>( )</code> で囲む</td><td>中の長点だけNATTO設定で長くなります</td></tr>
+<tr><td><code>@</code> で囲む</td><td>中が@ SPEED倍の長さになります。例 <code>599@4713@</code> は4713部分がゆっくりです</td></tr>
+</table>
+<ul>
+<li>@ SPEED 2.0xは長さ2倍で半分の速さ、1.0xは通常、0.5xは速くなります。</li>
+<li>送信できる基本文字は A-Z、0-9、/、?、= です。&lt; &gt; ( ) @ は制御用です。</li>
+</ul>
+
+<h2>5. SET画面の共通操作</h2>
+<ul>
+<li>メイン画面のSETで入ります。<b>NEXT</b>で1/7から7/7へ進み、7/7の次は1/7に戻ります。</li>
+<li><b>OK</b>でメイン画面へ戻ります。</li>
+<li>多くの設定は変えた時点で保存され、電源OFFでも残ります。</li>
+</ul>
+
+<h2 id="set1">6. SET 1/7　SLOT・BEEP・TUNING</h2>
+<table class="screen">
+<tr><td class="navy">SET 1/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="black" colspan="3">SLOT 000</td></tr>
+<tr><td class="grey" colspan="3">SLOT000</td></tr>
+<tr><td class="dark">-100</td><td class="dark">-10</td><td class="dark">-1</td></tr>
+<tr><td class="dark">+1</td><td class="dark">+10</td><td class="dark">+100</td></tr>
+<tr><td class="green">SAVE</td><td class="blue" colspan="2">LOAD</td></tr>
+<tr><td class="blue" colspan="3">SLOT LIST</td></tr>
+<tr><td class="dark" colspan="3">BEEP ON　　TUNING OFF</td></tr>
+</table>
+<p class="caption">画面図：SET 1/7</p>
+<ul>
+<li>SLOTは000から999まであります。-100などのボタンで大きく移動でき、端で循環します。</li>
+<li>タイトル欄をタップするとTITLEを編集できます。</li>
+<li>SAVEとLOADは確認画面が出ます。OKで実行、CANCELで中止です。</li>
+<li>SAVEはM1-M3だけでなく、コールサイン、速度、音量、トーン、DASH、NATTO、@SPEED、REV、STARTUP、JCC、POTA、バックライト、ゆらぎ、KEYMODE、BEEP、LATCHなども保存します。LOADでそれらも読み込まれます。</li>
+<li>結果はSAVE DONE、LOAD DONE、NO FILE、SAVE NGなどと表示されます。</li>
+<li><b>BEEP</b>は操作音のON/OFFで、送信モニター音とは別です。</li>
+<li><b>TUNING ON</b>でSET画面中にパドルを押す間だけ連続送信します。SWR調整用です。OKで戻ると自動でOFFになります。</li>
+</ul>
+
+<h2 id="list">7. SLOT LIST・DETAIL</h2>
+<table class="screen">
+<tr><td class="navy" colspan="3">LIST 1/1</td></tr>
+<tr><td class="black" colspan="3" style="text-align:left">slot000.txt<br>slot001.txt<br>slot002.txt</td></tr>
+<tr><td class="grey">PREV</td><td class="blue">OK</td><td class="grey">NEXT</td></tr>
+<tr><td class="black small" colspan="3">TAP=DETAIL&nbsp; OK=BACK</td></tr>
+</table>
+<p class="caption">画面図：SLOT LIST。存在するファイルだけ表示されます。</p>
+<table class="screen">
+<tr><td class="navy" colspan="3">DETAIL</td></tr>
+<tr><td class="black" colspan="3">SLOT 000　SLOT000</td></tr>
+<tr><td class="black" colspan="3" style="text-align:left">M1 CQ_DE_&lt;CALL&gt;_K</td></tr>
+<tr><td class="black" colspan="3" style="text-align:left">M2 UR_RST_599_BK</td></tr>
+<tr><td class="black" colspan="3" style="text-align:left">M3 73_TU_E_E</td></tr>
+<tr><td class="red" style="text-align:center">DELETE</td><td class="blue">LOAD</td><td class="grey">BACK</td></tr>
+</table>
+<p class="caption">画面図：DETAIL。M1・M2・M3の欄をタップすると編集できます。</p>
+<ul>
+<li>LISTは10件ずつ表示されます。PREV/NEXTでページ移動、OKでSET 1/7へ戻ります。</li>
+<li>ファイル名をタップするとDETAILが出ます。</li>
+<li>DETAILでM欄をタップして編集し、OKするとそのMだけ保存されてLISTへ戻ります。</li>
+<li>LOADはそのスロットを読み込んでSET 1/7へ戻ります。</li>
+<li>DELETEは確認でYESを押すとファイルが消えます。NOで戻ります。BACKはLISTへ戻ります。</li>
+</ul>
+
+<h2 id="set2">8. SET 2/7　速度・音</h2>
+<table class="screen">
+<tr><td class="navy">SET 2/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="black" colspan="3">LOW　- 12 +　　MID　- 20 +</td></tr>
+<tr><td class="black" colspan="3">HIGH　- 28 +　　RPT　- 5 +</td></tr>
+<tr><td class="black" colspan="3">TONE　- 700 Hz +</td></tr>
+<tr><td class="black" colspan="3">VOL　- ■■■■■□□□□□ 5 +</td></tr>
+<tr><td class="dark" colspan="3">SPK ON</td></tr>
+</table>
+<p class="caption">画面図：SET 2/7</p>
+<ul>
+<li>LOW/MID/HIGHは5から50WPM、1刻みです。</li>
+<li>RPTはリピートの待ち時間で1から10秒です。</li>
+<li>TONEは400から1000Hz、50刻みです。VOLは0から10です。</li>
+<li>SPK OFFの間はVOLの-/+で音量を変えられません。まずSPKをONにしてください。</li>
+</ul>
+
+<h2 id="set3">9. SET 3/7　コールサイン・符号の形</h2>
+<table class="screen">
+<tr><td class="navy">SET 3/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="black" colspan="3">CALLSIGN JS6UWQ　EDIT</td></tr>
+<tr><td class="dark" colspan="3">STARTUP ON　　PADDLE REV OFF</td></tr>
+<tr><td class="black" colspan="3">DASH RATIO 3.0　2.5-5.0</td></tr>
+<tr><td class="green" colspan="3">■■■■■■□□□□</td></tr>
+<tr><td class="black" colspan="3">NATTO 1.0x　　@ SPEED 2.0x</td></tr>
+<tr><td class="black small" colspan="3">@ = SLOW PART</td></tr>
+</table>
+<p class="caption">画面図：SET 3/7</p>
+<ul>
+<li>CALLSIGNのEDITでコールサインを変えます。STARTUPは起動オープニングのON/OFFです。</li>
+<li>PADDLE REVは短点と長点を入れ替えます。</li>
+<li>DASH RATIOは長点/短点の比で2.5から5.0、0.1刻みです。-/+のほかバーを直接タップできます。メモリー送信とパドルの両方に効きます。</li>
+<li>NATTOは1.0から10.0、@SPEEDは0.1から3.0です。</li>
+</ul>
+
+<h2 id="set4">10. SET 4/7　明るさ・LATCH</h2>
+<table class="screen">
+<tr><td class="navy">SET 4/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="black" colspan="3">BACKLIGHT　- 200 +</td></tr>
+<tr><td class="black small" colspan="3">50-255</td></tr>
+<tr><td class="black" colspan="3">LATCH　- 0 ms +</td></tr>
+<tr><td class="black small" colspan="3">0 to +50　5step</td></tr>
+</table>
+<p class="caption">画面図：SET 4/7</p>
+<ul>
+<li>BACKLIGHTは50から255です。</li>
+<li>LATCHは0から+50ms、5ms刻みです。符号の後の間隔を長くし、反対側パドルの予約を受け付けやすくします。</li>
+<li>大きくしすぎるとリズムが間延びします。少しずつ試してください。</li>
+</ul>
+
+<h2 id="set5">11. SET 5/7　ゆらぎ</h2>
+<table class="screen">
+<tr><td class="navy">SET 5/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="dark" colspan="3">YURAGI ON</td></tr>
+<tr><td class="black" colspan="3">YURAGI %　- 5.0 +</td></tr>
+<tr><td class="green" colspan="3">■■□□□□□□□□</td></tr>
+<tr><td class="dark" colspan="3">MEMORY-YURAGI ON</td></tr>
+<tr><td class="dark" colspan="3">PADDLE-YURAGI ON</td></tr>
+<tr><td class="black" colspan="3">CLAMP　- 0.5 +　0.5-1.5</td></tr>
+</table>
+<p class="caption">画面図：SET 5/7</p>
+<ul>
+<li>ゆらぎは符号の長さと間隔をランダムに揺らします。0から25%、0.5刻みです。</li>
+<li>MEMORY-YURAGIとPADDLE-YURAGIを別々にON/OFFできます。</li>
+<li>CLAMPは0.1から0.9で変動の範囲を制限します。0.5なら0.5倍から1.5倍の範囲です。</li>
+<li>ストレートキーには効きません。</li>
+</ul>
+
+<h2 id="set6">12. SET 6/7　キー方式・入力方式</h2>
+<table class="screen">
+<tr><td class="navy">SET 6/7</td><td class="yellow">NEXT &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="black" colspan="3">KEY MODE</td></tr>
+<tr><td class="blue">PADDLE</td><td class="grey" colspan="2">STRAIGHT</td></tr>
+<tr><td class="black" colspan="3">INPUT</td></tr>
+<tr><td class="grey">PICKER</td><td class="blue" colspan="2">QWERTY</td></tr>
+</table>
+<p class="caption">画面図：SET 6/7</p>
+<ul>
+<li>KEY MODEでPADDLEとSTRAIGHTを選びます。</li>
+<li>STRAIGHTは押す間ON、離すとOFFです。自動で短点・長点は作りません。TIP側でもRING側でも動きます。</li>
+<li>INPUTで編集画面をPICKERとQWERTYに切り替えます。</li>
+</ul>
+
+<h2 id="set7">13. SET 7/7　省電力</h2>
+<table class="screen">
+<tr><td class="navy">SET 7/7</td><td class="yellow">1/7 &gt;</td><td class="blue">OK</td></tr>
+<tr><td class="dark" colspan="3">IDLE SAVE ON</td></tr>
+<tr><td class="black" colspan="3">TIME　- 60 +　秒</td></tr>
+<tr><td class="dark" colspan="3">MEMORY DIM ON</td></tr>
+<tr><td class="black small" colspan="3">IDLE = TOP ONLY</td></tr>
+</table>
+<p class="caption">画面図：SET 7/7</p>
+<ul>
+<li>IDLE SAVEはメイン画面だけ効きます。TIMEは10から180秒、10刻みです。</li>
+<li>時間が来ると段階的に暗くなり、最後は真っ黒になります。</li>
+<li>真っ黒な画面をタッチすると復帰だけします。誤操作防止のため、離すまでとその後0.5秒は入力を受けません。</li>
+<li>パドルで復帰した場合は、そのままキー操作できます。</li>
+<li>MEMORY DIMはメモリー送信中に段階的に暗くなり、薄く見える程度になります。送信終了・停止・リピート待ちで明るさが戻ります。</li>
+<li>編集・SET・HLP画面ではIDLE SAVEしません。</li>
+</ul>
+
+<h2>14. HLP画面</h2>
+<table class="screen">
+<tr><td class="navy" colspan="3">HLP 1/3</td></tr>
+<tr><td class="black" colspan="3" style="text-align:left">PLAY = SEND<br>PLAY HOLD = REPEAT<br>HOLD LEFT = EDIT</td></tr>
+<tr><td class="grey">PREV</td><td class="blue">OK</td><td class="grey">NEXT</td></tr>
+</table>
+<p class="caption">画面図：HLP。3ページの簡易説明です。</p>
+<ul>
+<li>PREV/NEXTでページをめくり、OKでメイン画面へ戻ります。</li>
+</ul>
+
+<h2 id="sd">15. SDカードとPC編集</h2>
+<ul>
+<li>保存場所は <code>/0001_morsekeyer/slots/slot000.txt</code> から <code>slot999.txt</code> です。</li>
+<li>フォルダは起動時に作られます。ファイルはSAVEした時に作られます。</li>
+<li><code>#</code> で始まる行はコメントです。<code>TITLE=</code>、<code>M1=</code>、<code>M2=</code>、<code>M3=</code> などを秀丸やメモ帳で編集できます。</li>
+<li>キー名とファイル名は変えないでください。PCで編集した後はLOADしてください。</li>
+<li>古い <code>M4=</code> は読み飛ばされ、保存もされません。</li>
+<li>DETAIL編集は該当するMの行だけ書き換えます。SAVEはファイル全体を現在の設定で書き直します。</li>
+</ul>
+
+<h2 id="trouble">16. 困った時</h2>
+<table class="list">
+<tr><th>症状</th><th>見る所</th></tr>
+<tr><td>音が出ない</td><td>SPKがONか、VOLが0でないか。BEEPは操作音だけです</td></tr>
+<tr><td>送信しない</td><td>キーケーブル、無線機がCWモードか、KEY MODE、TUNINGが残っていないか</td></tr>
+<tr><td>画面が真っ黒</td><td>省電力です。タッチかパドルで復帰します</td></tr>
+<tr><td>SAVE NG / LOAD NG / LIST NG / NO FILE</td><td>SDカードが入っているか、ファイル名がslot000.txt形式か</td></tr>
+<tr><td>編集が保存されない</td><td>OKを押したか。CANだと保存されません</td></tr>
+<tr><td>リピートが止まらない</td><td>画面タッチかパドルで止まります</td></tr>
+<tr><td>短点が連続する</td><td>パドル未接続や配線不良の可能性があります。配線とプルアップを確認</td></tr>
+<tr><td>復帰直後に反応しない</td><td>省電力復帰直後の誤操作防止です。少し待ってください</td></tr>
+</table>
+
+<h2>17. 設定早見表</h2>
+<table class="list">
+<tr><th>画面</th><th>項目</th><th>範囲・内容</th></tr>
+<tr><td>SET 1/7</td><td>SLOT / SAVE / LOAD / LIST</td><td>000-999</td></tr>
+<tr><td>SET 1/7</td><td>BEEP / TUNING</td><td>ON・OFF</td></tr>
+<tr><td>SET 2/7</td><td>LOW / MID / HIGH</td><td>5-50 WPM</td></tr>
+<tr><td>SET 2/7</td><td>RPT</td><td>1-10秒</td></tr>
+<tr><td>SET 2/7</td><td>TONE / VOL / SPK</td><td>400-1000Hz / 0-10 / ON・OFF</td></tr>
+<tr><td>SET 3/7</td><td>CALLSIGN / STARTUP / PADDLE REV</td><td>編集 / ON・OFF / ON・OFF</td></tr>
+<tr><td>SET 3/7</td><td>DASH RATIO / NATTO / @SPEED</td><td>2.5-5.0 / 1.0-10.0 / 0.1-3.0</td></tr>
+<tr><td>SET 4/7</td><td>BACKLIGHT / LATCH</td><td>50-255 / 0から+50ms</td></tr>
+<tr><td>SET 5/7</td><td>YURAGI / CLAMP</td><td>0-25% / 0.1-0.9</td></tr>
+<tr><td>SET 6/7</td><td>KEY MODE / INPUT</td><td>PADDLE・STRAIGHT / PICKER・QWERTY</td></tr>
+<tr><td>SET 7/7</td><td>IDLE SAVE / TIME / MEMORY DIM</td><td>ON・OFF / 10-180秒 / ON・OFF</td></tr>
+</table>
+<p class="note">この説明書はMorseKeyer V1.144用です。画面図の数値は例です。</p>
+<footer>MorseKeyer V1.144 使い方説明書</footer>
+</body>
+</html>
